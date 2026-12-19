@@ -1,5 +1,5 @@
 // Keeps the app working offline. Bump VERSION whenever a file changes.
-const VERSION = 'toeic1250-v1';
+const VERSION = 'toeic1250-v2';
 const FILES = ['./', './index.html', './words.json', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

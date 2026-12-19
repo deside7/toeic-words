@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TOEIC単語 1250</title>
-<meta name="theme-color" content="#1a0f1f">
+<meta name="theme-color" content="#121417">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -12,18 +12,22 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1a0f1f;--card:#24162b;--line:#3a2a42;--ink:#fff;--soft:#c9bcd3;--dim:#8f7aa8;--rose:#ff8fa3;--ok:#7ee0b0;--mid:#ffd27a;--ng:#ff8fa3}
+:root{color-scheme:dark;--bg:#121417;--card:#1b1e23;--line:#2a2e35;--ink:#e8e6e3;--soft:#a9adb4;--dim:#6f747c;--ok:#6fae8f;--ng:#c47a74}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
 html{touch-action:manipulation}
+html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter","Noto Sans JP",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
-button,input{font:inherit;color:inherit;border:0;background:none}
+button,input,textarea{font:inherit;color:inherit;border:0;background:none}
 button{cursor:pointer}
-button:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
-.view{position:fixed;inset:0;display:none;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);max-width:640px;margin:0 auto}
+button:focus-visible{outline:2px solid var(--soft);outline-offset:2px}
+.view{position:fixed;inset:0;display:none;flex-direction:column;padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom);max-width:640px;margin:0 auto}
 .view.on{display:flex}
+.hd{display:flex;align-items:center;gap:6px;height:56px;flex:none}
+.hd .ttl{flex:1;font-size:14px;color:var(--soft);text-align:center}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:18px;color:var(--soft)}
+.ico:disabled{opacity:.25}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -31,108 +35,78 @@ button:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
 
 <style>
 #home{overflow-y:auto}
-#home h1{font:700 40px/1.05 "Inter Tight","Noto Sans JP",sans-serif;margin:28px 0 6px}
-#home .lead{color:var(--soft);margin:0 0 18px;font-size:15px}
-.total{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
-.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:8px 0 20px;display:flex}
+#home h1{font:600 26px/1.2 "Inter","Noto Sans JP",sans-serif;margin:32px 0 18px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;display:flex}
 .bar i{display:block;height:100%}
-.tile{background:var(--card);border-radius:18px;padding:18px 20px;margin-bottom:10px;display:flex;align-items:center;gap:14px;width:100%;text-align:left;min-height:84px}
-.tile .nm{flex:1}
-.tile b{display:block;font:700 20px/1.2 "Inter Tight","Noto Sans JP",sans-serif}
-.tile small{color:var(--dim);font-size:13px}
-.tile .n{font:700 30px/1 "Inter Tight",sans-serif}
-.tile:disabled{opacity:.45}
-#tNew .n{color:var(--ink)}#tRev .n{color:var(--mid)}#tKnown .n{color:var(--ok)}
-.warn{background:#3a3220;color:var(--mid);border-radius:14px;padding:12px 14px;font-size:14px;margin:6px 0 14px;display:none}
-.howto{color:var(--soft);font-size:14px;margin:16px 0 8px;display:grid;gap:6px}
-.howto span{display:flex;gap:10px}
-.howto em{font-style:normal;font-weight:700;width:5em;flex:none}
-.opts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.chip{border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px}
-.chip[aria-pressed=true]{background:var(--rose);color:#1a0f1f;border-color:var(--rose);font-weight:700}
-.inst{border:1px solid var(--rose)}
-.inst b{color:var(--rose)}
-.bk{background:var(--card);border-radius:18px;padding:16px 18px;margin-top:8px}
-.bk b{font-size:16px}
-.bk p{color:var(--soft);font-size:13px;margin:6px 0 0}
-.bk .opts{margin:12px 0 0}
-.bk .msg{color:var(--ok)}
-.credit{color:var(--dim);font-size:12px;margin:18px 0 28px;line-height:1.6}
-.credit a{color:var(--dim)}
+.sum{font-size:13px;color:var(--dim);margin:8px 0 22px}
+.tile{background:var(--card);border-radius:16px;padding:18px 20px;margin-bottom:10px;display:flex;align-items:center;width:100%;text-align:left;min-height:76px}
+.tile b{flex:1;font-size:18px;font-weight:600}
+.tile .n{font:600 26px/1 "Inter",sans-serif;color:var(--soft)}
+.tile:disabled{opacity:.4}
+.hint1{color:var(--dim);font-size:13px;text-align:center;margin:14px 0 26px}
+.sound{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:14px 0;min-height:56px;width:100%;font-size:15px}
+.sw{width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;flex:none;transition:background .15s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--soft);transition:transform .15s}
+.sound[aria-pressed=true] .sw{background:var(--ok)}
+.sound[aria-pressed=true] .sw::after{transform:translateX(18px);background:#fff}
+.foot{border-top:1px solid var(--line);padding:12px 0 28px;color:var(--dim);font-size:12px;line-height:1.6}
+.foot .lk{display:flex;gap:16px;margin-bottom:8px}
+.foot button{color:var(--soft);font-size:13px;min-height:40px;text-decoration:underline;text-underline-offset:3px}
+.foot a{color:var(--dim)}
+#bkMsg{color:var(--ok)}
+.warn{color:var(--dim);font-size:13px;margin:-14px 0 20px;display:none}
 </style>
 <section id="home" class="view on">
   <h1>TOEIC単語 1250</h1>
-  <p class="lead">見て、迷わずスワイプ。わかるまで回すだけ。</p>
-  <div class="total"><span>全1,250語</span><span id="pct"></span></div>
   <div class="bar" id="tbar"></div>
-  <div class="warn" id="noVoice">この端末では音声の読み上げが使えません。</div>
-  <button class="tile inst" id="bInstall" hidden><div class="nm"><b>ホーム画面にインストール</b><small>全画面で開けて、電波がなくても動きます</small></div></button>
-  <button class="tile" id="tNew"><div class="nm"><b>未学習</b><small>まだ見てない単語・よく出る順</small></div><span class="n" id="nNew"></span></button>
-  <button class="tile" id="tRev"><div class="nm"><b>復習</b><small>わからない・あやしいにした単語</small></div><span class="n" id="nRev"></span></button>
-  <button class="tile" id="tKnown"><div class="nm"><b>わかる</b><small>覚えた単語の一覧</small></div><span class="n" id="nKnown"></span></button>
-  <div class="howto">
-    <span><em style="color:var(--ok)">右 →</em>わかる</span>
-    <span><em style="color:var(--ng)">← 左</em>わからない（復習へ）</span>
-    <span><em style="color:var(--mid)">↑ 上</em>あやしい（復習へ）</span>
+  <p class="sum" id="sum"></p>
+  <button class="tile" id="tNew"><b>未学習</b><span class="n" id="nNew"></span></button>
+  <button class="tile" id="tRev"><b>復習</b><span class="n" id="nRev" style="color:var(--ng)"></span></button>
+  <button class="tile" id="tKnown"><b>わかる</b><span class="n" id="nKnown" style="color:var(--ok)"></span></button>
+  <p class="hint1">右スワイプでわかる、左スワイプでわからない</p>
+  <p class="warn" id="noVoice">この端末では音声が使えません。</p>
+  <button class="sound" id="oSound" aria-pressed="true"><span>単語の音声</span><span class="sw"></span></button>
+  <div class="foot">
+    <div class="lk"><button id="bExport">バックアップをコピー</button><button id="bImport">復元</button></div>
+    <p id="bkMsg"></p>
+    単語リスト：<a href="https://www.newgeneralservicelist.com/toeic-service-list">TOEIC Service List</a>（Browne &amp; Culligan, CC BY-SA 4.0）。意味・例文は独自作成（同ライセンス）。
   </div>
-  <div class="opts">
-    <button class="chip" id="oSpeak" aria-pressed="true">単語を自動で読む</button>
-    <button class="chip" id="oEx" aria-pressed="true">例文も読む</button>
-    <button class="chip" id="oVoice" aria-pressed="false">イギリス英語</button>
-  </div>
-  <div class="bk">
-    <b>バックアップ</b>
-    <p>進み具合はこのスマホの中に保存されます。機種変更やアプリの削除に備えて、ときどきコピーしてLINEやメモに貼っておいてください。</p>
-    <div class="opts"><button class="chip" id="bExport">バックアップをコピー</button><button class="chip" id="bImport">バックアップから復元</button></div>
-    <p class="msg" id="bkMsg"></p>
-  </div>
-  <p class="credit">単語リスト：<a href="https://www.newgeneralservicelist.com/toeic-service-list">TOEIC Service List</a>（Browne &amp; Culligan, CC BY-SA 4.0）。意味・例文はこのアプリ用に独自作成（同ライセンス）。</p>
 </section>
 
 <style>
 #study,#study .card{touch-action:none}
-.hd{display:flex;align-items:center;gap:6px;height:56px;flex:none}
-.hd .ttl{flex:1;font-size:14px;color:var(--soft);text-align:center}
-.hd .ttl b{color:var(--ink)}
-.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;color:var(--soft)}
-.ico:disabled{opacity:.3}
-.prog{height:4px;background:var(--line);border-radius:2px;overflow:hidden;flex:none}
-.prog i{display:block;height:100%;background:var(--rose);width:0;transition:width .2s}
+.prog{height:3px;background:var(--line);border-radius:2px;overflow:hidden;flex:none}
+.prog i{display:block;height:100%;background:var(--soft);width:0;transition:width .2s}
 .stage{flex:1;position:relative;margin:14px 0}
-.card{position:absolute;inset:0;background:var(--card);border-radius:22px;padding:22px 20px;display:flex;flex-direction:column;overflow:hidden;user-select:none;-webkit-user-select:none;will-change:transform}
+.card{position:absolute;inset:0;background:var(--card);border-radius:20px;padding:22px 20px;display:flex;flex-direction:column;overflow:hidden;user-select:none;-webkit-user-select:none;will-change:transform}
 .card.fly{transition:transform .2s ease-out,opacity .2s ease-out}
 .card.back{transition:transform .16s ease-out}
 .tag{font-size:12px;color:var(--dim);display:flex;justify-content:space-between}
-.tag .was{color:var(--mid)}
-.word{font:700 clamp(38px,11vw,56px)/1.1 "Inter Tight",sans-serif;margin:auto 0;text-align:center;overflow-wrap:anywhere;padding:0 4px}
-.card.open .word{margin:18px 0 6px;font-size:34px;text-align:left}
-.hint{text-align:center;color:var(--dim);font-size:14px}
+.word{font:600 clamp(36px,10vw,52px)/1.1 "Inter",sans-serif;margin:auto 0;text-align:center;overflow-wrap:anywhere;padding:0 4px}
+.card.open .word{margin:18px 0 6px;font-size:32px;text-align:left}
+.hint{text-align:center;color:var(--dim);font-size:13px}
 .ans{display:none;overflow-y:auto}
 .card.open .ans{display:block}
 .card.open .hint{display:none}
 .mean{display:flex;gap:10px;align-items:flex-start;margin-top:4px}
-.pos{flex:none;background:var(--line);color:var(--soft);border-radius:6px;padding:1px 8px;font-size:14px;font-weight:700;margin-top:4px}
-.m1{font:700 24px/1.4 "Noto Sans JP",sans-serif}
-.m2{color:var(--soft);font-size:15px;margin:6px 0 0}
+.pos{flex:none;border:1px solid var(--line);color:var(--soft);border-radius:6px;padding:0 7px;font-size:13px;margin-top:5px}
+.m1{font:700 22px/1.45 "Noto Sans JP",sans-serif}
+.m2{color:var(--soft);font-size:14px;margin:6px 0 0}
 .ex{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
 .ex p{margin:0}
-.ex .en{font-size:19px;line-height:1.5}
-.ex .ja{color:var(--soft);font-size:15px;margin-top:6px}
-mark{background:none;color:var(--rose);font-weight:700}
-.say{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
-.say button{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;min-height:44px;color:var(--soft)}
-.stamp{position:absolute;top:22px;padding:6px 14px;border:3px solid;border-radius:10px;font-weight:700;font-size:20px;opacity:0;pointer-events:none}
-.stamp.ok{right:20px;color:var(--ok);transform:rotate(8deg)}
-.stamp.ng{left:20px;color:var(--ng);transform:rotate(-8deg)}
-.stamp.mid{left:50%;translate:-50% 0;color:var(--mid)}
-.btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:none;margin-bottom:14px}
-.btns button{min-height:60px;border-radius:16px;font-weight:700;font-size:16px}
-#bNg{background:#3a2030;color:var(--ng)}
-#bMid{background:#3a3220;color:var(--mid)}
-#bOk{background:#1f3a2f;color:var(--ok)}
-#study.peek .btns{grid-template-columns:1fr}
-#study.peek #bNg,#study.peek #bMid,#study.peek #bOk{display:none}
-#bBackRev{display:none;background:#3a3220;color:var(--mid)}
+.ex .en{font-size:18px;line-height:1.5}
+.ex .ja{color:var(--soft);font-size:14px;margin-top:6px}
+mark{background:none;color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--dim);text-underline-offset:4px}
+.say{margin-top:14px;display:flex;gap:8px}
+.say button{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;min-height:44px;color:var(--soft)}
+.stamp{position:absolute;top:20px;padding:4px 12px;border:2px solid;border-radius:8px;font-weight:700;font-size:17px;opacity:0;pointer-events:none}
+.stamp.ok{right:20px;color:var(--ok)}
+.stamp.ng{left:20px;color:var(--ng)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:none;margin-bottom:14px}
+.btns button{min-height:58px;border-radius:14px;font-weight:600;font-size:16px;background:var(--card)}
+#bNg{color:var(--ng)}#bOk{color:var(--ok)}
+#bBackRev{display:none;color:var(--ng);grid-column:1/-1}
+#study.peek #bNg,#study.peek #bOk{display:none}
 #study.peek #bBackRev{display:block}
 </style>
 <section id="study" class="view">
@@ -142,9 +116,9 @@ mark{background:none;color:var(--rose);font-weight:700}
     <button class="ico" id="bUndo" aria-label="ひとつ戻す" disabled>↶</button>
   </div>
   <div class="prog"><i id="pbar"></i></div>
-  <div class="stage" id="stage">
+  <div class="stage">
     <div class="card" id="card">
-      <div class="tag"><span id="cNo"></span><span class="was" id="cWas"></span></div>
+      <div class="tag"><span id="cNo"></span><span id="cWas"></span></div>
       <div class="word" id="cWord"></div>
       <div class="hint">タップで答え</div>
       <div class="ans">
@@ -154,82 +128,73 @@ mark{background:none;color:var(--rose);font-weight:700}
       </div>
       <div class="stamp ok" id="tOk">わかる</div>
       <div class="stamp ng" id="tNg">わからない</div>
-      <div class="stamp mid" id="tMid">あやしい</div>
     </div>
   </div>
   <div class="btns">
     <button id="bNg">わからない</button>
-    <button id="bMid">あやしい</button>
     <button id="bOk">わかる</button>
     <button id="bBackRev">忘れてた → 復習に戻す</button>
   </div>
 </section>
 
 <style>
-#known .hd{flex:none}
-#q{width:100%;background:var(--card);border-radius:12px;padding:12px 14px;font-size:16px;flex:none;margin-bottom:10px}
+#q{width:100%;background:var(--card);border-radius:12px;padding:12px 14px;font-size:16px;flex:none;margin-bottom:8px}
 #q::placeholder{color:var(--dim)}
-#list{flex:1;overflow-y:auto;margin:0 -4px;padding:0 4px 20px}
-.row{display:flex;gap:12px;align-items:baseline;width:100%;text-align:left;padding:12px 6px;border-bottom:1px solid var(--line);min-height:48px}
-.row b{font:700 17px/1.3 "Inter Tight",sans-serif;flex:none;width:42%;overflow-wrap:anywhere}
+#list{flex:1;overflow-y:auto;padding-bottom:20px}
+.row{display:flex;gap:12px;align-items:baseline;width:100%;text-align:left;padding:12px 4px;border-bottom:1px solid var(--line);min-height:48px}
+.row b{font-weight:600;font-size:16px;flex:none;width:42%;overflow-wrap:anywhere}
 .row span{color:var(--soft);font-size:14px}
 .empty{color:var(--dim);text-align:center;margin-top:40px}
 </style>
 <section id="known" class="view">
-  <div class="hd"><button class="ico" id="bKHome" aria-label="戻る">✕</button><div class="ttl"><b>わかる</b>　<span id="kCount"></span></div><span class="ico"></span></div>
+  <div class="hd"><button class="ico" id="bKHome" aria-label="戻る">✕</button><div class="ttl">わかる　<span id="kCount"></span></div><span class="ico"></span></div>
   <input id="q" type="search" placeholder="英語か日本語で検索" autocomplete="off">
   <div id="list"></div>
 </section>
 
 <style>
 #done{justify-content:center;align-items:center;text-align:center}
-#done h2{font:700 44px/1.05 "Inter Tight","Noto Sans JP",sans-serif;margin:0 0 10px;color:var(--ok)}
+#done h2{font:600 30px/1.2 "Inter","Noto Sans JP",sans-serif;margin:0 0 10px}
 #done p{color:var(--soft);margin:0 0 28px}
-.big{background:var(--rose);color:#1a0f1f;font-weight:700;border-radius:16px;padding:16px 28px;min-height:56px;margin:6px;font-size:16px}
-.ghost{border:1px solid var(--line);border-radius:16px;padding:16px 28px;min-height:56px;margin:6px;font-size:16px}
-#loading{justify-content:center;align-items:center;color:var(--soft)}
+.big{background:var(--ink);color:var(--bg);font-weight:600;border-radius:14px;padding:15px 26px;min-height:54px;margin:6px}
+.ghost{border:1px solid var(--line);border-radius:14px;padding:15px 26px;min-height:54px;margin:6px}
+#restore textarea{width:100%;flex:1;max-height:45vh;background:var(--card);border-radius:14px;padding:12px;font:13px/1.4 ui-monospace,monospace;resize:none}
+#restore p{color:var(--soft);font-size:14px}
+#loading{justify-content:center;align-items:center;color:var(--dim)}
 </style>
 <section id="done" class="view">
   <h2 id="doneH"></h2>
   <p id="doneMsg"></p>
   <div><button class="big" id="bNext"></button><button class="ghost" id="bBack">ホームへ</button></div>
 </section>
-<style>
-#restore textarea{width:100%;flex:1;max-height:50vh;background:var(--card);color:var(--ink);border:0;border-radius:14px;padding:12px;font:13px/1.4 ui-monospace,monospace;resize:none}
-#restore p{color:var(--soft);font-size:14px}
-</style>
 <section id="restore" class="view">
-  <div class="hd"><button class="ico" id="bRClose" aria-label="戻る">✕</button><div class="ttl"><b>バックアップから復元</b></div><span class="ico"></span></div>
-  <p>コピーしておいたバックアップの文字を、下に貼り付けてください。今の進み具合は上書きされます。</p>
+  <div class="hd"><button class="ico" id="bRClose" aria-label="戻る">✕</button><div class="ttl">復元</div><span class="ico"></span></div>
+  <p>コピーしておいたバックアップの文字を貼り付けてください。今の進み具合は上書きされます。</p>
   <textarea id="rText" placeholder="T1250:…"></textarea>
-  <div class="btns" style="grid-template-columns:1fr;margin-top:12px"><button class="big" id="bRDo" style="margin:0">復元する</button></div>
-  <p class="msg" id="rMsg" style="color:var(--ng)"></p>
+  <div style="margin-top:12px"><button class="big" id="bRDo" style="margin:0;width:100%">復元する</button></div>
+  <p id="rMsg" style="color:var(--ng)"></p>
 </section>
-<section id="loading" class="view"><p id="loadMsg">単語を読み込み中…</p></section>
+<section id="loading" class="view"><p id="loadMsg">読み込み中…</p></section>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const KEY='toeic1250-v2',OLD='toeic1250-v1';
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-// st[id]: missing = 未学習, 'u' わからない, 'a' あやしい (both = 復習), 'k' わかる
-let W=[],S={st:{},opt:{speak:true,ex:true,uk:false}};
+// st[id]: missing = 未学習, 'u' = 復習, 'k' = わかる ('a' from older versions counts as 'u')
+let W=[],S={st:{},opt:{sound:true}};
 let mode=null,queue=[],roundSize=0,round=1,hist=[],open=false,peekId=null;
 
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({st:S.st,opt:S.opt}))}catch(e){}};
 function load(){
-  try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.st){S={...S,...d,opt:{...S.opt,...d.opt}};return}}catch(e){}
-  // carry over progress from the old 3-set version
-  try{const o=JSON.parse(localStorage.getItem(OLD));if(!o||!o.sets)return;
-    if(o.opt)S.opt={...S.opt,...o.opt};
-    const R=[[0,500],[500,1000],[1000,1250]];
-    for(const k in o.sets){const x=o.sets[k],[a,b]=R[k],q=new Set(x.queue),nx=new Set(x.next),pv=x.prev||{};
-      for(let i=a;i<b;i++){
-        if(nx.has(i))S.st[i]=pv[i]||'u';
-        else if(q.has(i)){if(x.round>1)S.st[i]=pv[i]||'u'}
-        else S.st[i]='k';
-      }}
-    save()}catch(e){}
+  try{const d=JSON.parse(localStorage.getItem(KEY));
+    if(d&&d.st){S.st=d.st;if(d.opt)S.opt.sound=d.opt.sound??d.opt.speak??true}
+    else{const o=JSON.parse(localStorage.getItem(OLD));if(o&&o.sets){const R=[[0,500],[500,1000],[1000,1250]];
+      for(const k in o.sets){const x=o.sets[k],[a,b]=R[k],q=new Set(x.queue),nx=new Set(x.next);
+        for(let i=a;i<b;i++){if(nx.has(i))S.st[i]='u';else if(q.has(i)){if(x.round>1)S.st[i]='u'}else S.st[i]='k'}}}}
+  }catch(e){}
+  for(const i in S.st)if(S.st[i]==='a')S.st[i]='u';
+  save();
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hl=s=>esc(s).replace(/\[(.+?)\]/g,'<mark>$1</mark>');
@@ -237,23 +202,23 @@ const plain=s=>s.replace(/[\[\]]/g,'');
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const show=v=>{for(const x of['home','study','known','done','restore','loading'])$(x).classList.toggle('on',x===v)};
 const ids=f=>W.map((_,i)=>i).filter(i=>f(S.st[i]));
-const isNew=s=>!s,isRev=s=>s==='u'||s==='a',isKnown=s=>s==='k';
+const isNew=s=>!s,isRev=s=>s==='u',isKnown=s=>s==='k';
 
-// speech
+// speech: the word reads itself when sound is on; the example only on its button
 const canSpeak='speechSynthesis' in window;
 let voices=[];
 if(canSpeak){const pv=()=>{voices=speechSynthesis.getVoices()};pv();speechSynthesis.onvoiceschanged=pv}
-const voiceFor=()=>{const lang=S.opt.uk?'en-GB':'en-US';const vs=voices.filter(v=>v.lang.replace('_','-')===lang);return vs.find(v=>/google|natural|neural|premium|enhanced/i.test(v.name))||vs[0]||voices.find(v=>v.lang.startsWith('en'))};
-const speak=(t,rate=1)=>{if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=voiceFor();if(v)u.voice=v;u.lang=S.opt.uk?'en-GB':'en-US';u.rate=rate;speechSynthesis.speak(u)}catch(e){}};
+const voiceFor=()=>{const vs=voices.filter(v=>v.lang.replace('_','-')==='en-US');return vs.find(v=>/google|natural|neural|premium|enhanced/i.test(v.name))||vs[0]||voices.find(v=>v.lang.startsWith('en'))};
+const speak=(t,rate=1)=>{if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=voiceFor();if(v)u.voice=v;u.lang='en-US';u.rate=rate;speechSynthesis.speak(u)}catch(e){}};
 const hush=()=>{try{canSpeak&&speechSynthesis.cancel()}catch(e){}};
 
 function renderHome(){
   const n=ids(isNew).length,r=ids(isRev).length,k=ids(isKnown).length,T=W.length;
   $('nNew').textContent=n;$('nRev').textContent=r;$('nKnown').textContent=k;
   $('tRev').disabled=!r;$('tKnown').disabled=!k;$('tNew').disabled=!n;
-  $('pct').textContent=`わかる ${k}　復習 ${r}`;
-  $('tbar').innerHTML=`<i style="width:${k/T*100}%;background:var(--ok)"></i><i style="width:${r/T*100}%;background:var(--mid)"></i>`;
-  $('oSpeak').setAttribute('aria-pressed',S.opt.speak);$('oEx').setAttribute('aria-pressed',S.opt.ex);$('oVoice').setAttribute('aria-pressed',S.opt.uk);
+  $('sum').textContent=`全${T}語のうち、わかる ${k}・復習 ${r}`;
+  $('tbar').innerHTML=`<i style="width:${k/T*100}%;background:var(--ok)"></i><i style="width:${r/T*100}%;background:var(--ng)"></i>`;
+  $('oSound').setAttribute('aria-pressed',S.opt.sound);
   $('noVoice').style.display=canSpeak?'none':'block';
 }
 
@@ -265,13 +230,12 @@ function start(m){
 
 function finish(){
   hush();
-  if(mode==='new'){
-    const r=ids(isRev).length;
-    $('doneH').textContent='全部見終わった！';
+  if(mode==='new'){const r=ids(isRev).length;
+    $('doneH').textContent='全部見終わった';
     $('doneMsg').textContent=r?`1,250語を1周しました。復習が${r}語あります。`:'1,250語、全部「わかる」です。';
     $('bNext').textContent='復習へ';$('bNext').style.display=r?'':'none';
   }else{
-    $('doneH').textContent='復習クリア！';
+    $('doneH').textContent='復習クリア';
     $('doneMsg').textContent='復習の単語が全部「わかる」になりました。';
     $('bNext').textContent='未学習へ';$('bNext').style.display=ids(isNew).length?'':'none';
   }
@@ -281,9 +245,9 @@ function finish(){
 function fill(id){
   const w=W[id];open=false;
   const c=$('card');c.className='card';c.style.transform='';c.style.opacity='';
-  for(const t of['tOk','tNg','tMid'])$(t).style.opacity=0;
+  $('tOk').style.opacity=$('tNg').style.opacity=0;
   $('cNo').textContent=`No.${id+1}`;
-  const s=S.st[id];$('cWas').textContent=s==='u'?'前回：わからない':s==='a'?'前回：あやしい':s==='k'?'わかる':'';
+  $('cWas').textContent=S.st[id]==='u'?'前回：わからない':'';
   $('cWord').textContent=w.w;$('cPos').textContent=w.p;$('cM1').textContent=w.m;$('cM2').textContent=w.m2||'';
   $('cEn').innerHTML=hl(w.e);$('cJa').innerHTML=hl(w.j);
 }
@@ -295,23 +259,18 @@ function nextCard(){
   }
   const id=queue[0];fill(id);
   const done=roundSize-queue.length;
-  $('ttl').innerHTML=mode==='new'?`<b>未学習</b>　残り ${queue.length}`:`<b>復習</b>　${round}周目　${done+1} / ${roundSize}`;
+  $('ttl').textContent=mode==='new'?`未学習　残り ${queue.length}`:`復習 ${round}周目　${done+1} / ${roundSize}`;
   $('pbar').style.width=(done/roundSize*100)+'%';
-  if(S.opt.speak)speak(W[id].w,.9);
+  if(S.opt.sound)speak(W[id].w,.9);
 }
 
-function reveal(){
-  if(open)return;open=true;$('card').classList.add('open');
-  const id=peekId??queue[0];
-  if(S.opt.ex)speak(plain(W[id].e),.95);
-}
+function reveal(){if(open)return;open=true;$('card').classList.add('open')}
 
 function answer(r){
   const id=queue.shift();
   hist.push({id,prev:S.st[id],round});if(hist.length>50)hist.shift();
   S.st[id]=r;$('bUndo').disabled=false;save();
 }
-
 function undo(){
   const h=hist.pop();if(!h||h.round!==round){$('bUndo').disabled=true;return}
   if(h.prev===undefined)delete S.st[h.id];else S.st[h.id]=h.prev;
@@ -322,24 +281,22 @@ let busy=false;
 function fling(r){
   if(busy||peekId!==null||!queue.length)return;busy=true;
   const c=$('card');c.classList.remove('back');c.classList.add('fly');
-  c.style.transform=r==='k'?'translate(120%,0) rotate(14deg)':r==='u'?'translate(-120%,0) rotate(-14deg)':'translate(0,-120%)';
-  $(r==='k'?'tOk':r==='u'?'tNg':'tMid').style.opacity=1;c.style.opacity=0;
-  answer(r);
-  setTimeout(()=>{busy=false;nextCard()},180);
+  c.style.transform=r==='k'?'translate(120%,0) rotate(12deg)':'translate(-120%,0) rotate(-12deg)';
+  $(r==='k'?'tOk':'tNg').style.opacity=1;c.style.opacity=0;
+  answer(r);setTimeout(()=>{busy=false;nextCard()},180);
 }
 
-// gestures: touch first (smooth on phones), mouse as a fallback. A short drag or a quick flick both count.
+// gestures: left / right only. A short drag or a quick flick both count.
 const card=$('card');let sx=0,sy=0,dx=0,dy=0,t0=0,drag=false,moved=false,raf=0;
-const stamps=()=>{const up=-dy>Math.abs(dx);$('tOk').style.opacity=!up&&dx>0?Math.min(dx/60,1):0;$('tNg').style.opacity=!up&&dx<0?Math.min(-dx/60,1):0;$('tMid').style.opacity=up?Math.min(-dy/60,1):0};
-const paint=()=>{raf=0;card.style.transform=`translate3d(${dx}px,${Math.min(dy,0)}px,0) rotate(${dx/22}deg)`;stamps()};
-const reset=()=>{card.classList.add('back');card.style.transform='';for(const t of['tOk','tNg','tMid'])$(t).style.opacity=0};
+const paint=()=>{raf=0;card.style.transform=`translate3d(${dx}px,0,0) rotate(${dx/24}deg)`;$('tOk').style.opacity=dx>0?Math.min(dx/60,1):0;$('tNg').style.opacity=dx<0?Math.min(-dx/60,1):0};
+const reset=()=>{card.classList.add('back');card.style.transform='';$('tOk').style.opacity=$('tNg').style.opacity=0};
 function down(x,y,target){if(target.closest('button')||busy)return false;drag=true;moved=false;sx=x;sy=y;dx=dy=0;t0=performance.now();card.classList.remove('back','fly');return true}
 function move(x,y){if(!drag)return;dx=x-sx;dy=y-sy;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;if(!moved||peekId!==null)return;if(!raf)raf=requestAnimationFrame(paint)}
 function up(){if(!drag)return;drag=false;if(raf){cancelAnimationFrame(raf);raf=0}
   if(!moved){reveal();return}
   if(peekId!==null){reset();return}
-  const dt=Math.max(performance.now()-t0,1),isUp=-dy>Math.abs(dx),dist=isUp?-dy:Math.abs(dx),fast=dist/dt>.3&&dist>20;
-  if(dist>55||fast)fling(isUp?'a':dx>0?'k':'u');else reset()}
+  const dist=Math.abs(dx),dt=Math.max(performance.now()-t0,1),fast=dist/dt>.3&&dist>20&&dist>Math.abs(dy);
+  if((dist>55&&dist>Math.abs(dy))||fast)fling(dx>0?'k':'u');else reset()}
 card.addEventListener('touchstart',e=>{const t=e.touches[0];down(t.clientX,t.clientY,e.target)},{passive:true});
 card.addEventListener('touchmove',e=>{if(!drag)return;e.preventDefault();const t=e.touches[0];move(t.clientX,t.clientY)},{passive:false});
 card.addEventListener('touchend',e=>{if(drag){if(!moved)e.preventDefault();up()}},{passive:false});
@@ -357,14 +314,14 @@ function renderList(){
 }
 function peek(id){
   peekId=id;mode='peek';$('study').classList.add('peek');$('bUndo').disabled=true;
-  fill(id);$('ttl').innerHTML='<b>わかる</b>　見直し';$('pbar').style.width='0';
-  show('study');if(S.opt.speak)speak(W[id].w,.9);
+  fill(id);$('ttl').textContent='見直し';$('pbar').style.width='0';
+  show('study');if(S.opt.sound)speak(W[id].w,.9);
 }
 $('list').onclick=e=>{const b=e.target.closest('.row');if(b)peek(+b.dataset.i)};
 $('q').oninput=renderList;
 $('bBackRev').onclick=()=>{S.st[peekId]='u';save();peekId=null;$('study').classList.remove('peek');hush();renderList();show('known')};
 
-$('bOk').onclick=()=>fling('k');$('bNg').onclick=()=>fling('u');$('bMid').onclick=()=>fling('a');
+$('bOk').onclick=()=>fling('k');$('bNg').onclick=()=>fling('u');
 $('bUndo').onclick=undo;
 $('bHome').onclick=()=>{hush();if(peekId!==null){peekId=null;$('study').classList.remove('peek');renderList();show('known');return}renderHome();show('home')};
 $('bKHome').onclick=()=>{renderHome();show('home')};
@@ -374,29 +331,24 @@ $('tNew').onclick=()=>start('new');$('tRev').onclick=()=>start('rev');
 $('tKnown').onclick=()=>{$('q').value='';renderList();show('known')};
 $('sW').onclick=()=>speak(W[peekId??queue[0]].w,.9);
 $('sE').onclick=()=>speak(plain(W[peekId??queue[0]].e),.95);
-const tog=(id,key)=>{$(id).onclick=()=>{S.opt[key]=!S.opt[key];save();renderHome();if(key==='uk')speak(S.opt.uk?'Hello, this is British English.':'Hello, this is American English.')}};
-tog('oSpeak','speak');tog('oEx','ex');tog('oVoice','uk');
+$('oSound').onclick=()=>{S.opt.sound=!S.opt.sound;save();renderHome()};
 addEventListener('keydown',e=>{if(!$('study').classList.contains('on')||e.target.tagName==='INPUT')return;
-  if(e.key==='ArrowRight')fling('k');else if(e.key==='ArrowLeft')fling('u');else if(e.key==='ArrowUp')fling('a');else if(e.key===' '||e.key==='Enter'){e.preventDefault();reveal()}});
+  if(e.key==='ArrowRight')fling('k');else if(e.key==='ArrowLeft')fling('u');else if(e.key===' '||e.key==='Enter'){e.preventDefault();reveal()}});
 
-// backup: one letter per word (0 未学習, u, a, k), easy to paste into LINE or notes
+// backup: one letter per word (0 未学習, u 復習, k わかる)
 const code=()=>'T1250:'+W.map((_,i)=>S.st[i]||'0').join('');
 $('bExport').onclick=async()=>{const c=code();let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(e){}
-  $('bkMsg').textContent=ok?'コピーしました。LINEやメモに貼って保存してください。':'コピーできませんでした。下の文字を長押ししてコピーしてください：'+c};
+  $('bkMsg').textContent=ok?'コピーしました。LINEやメモに貼って保存してください。':'コピーできませんでした。この文字を長押ししてコピーしてください：'+c};
 $('bImport').onclick=()=>{$('rText').value='';$('rMsg').textContent='';show('restore')};
 $('bRClose').onclick=()=>{renderHome();show('home')};
 $('bRDo').onclick=()=>{const t=$('rText').value.replace(/\s/g,'');const m=t.match(/^T1250:([0uak]+)$/);
   if(!m||m[1].length!==W.length){$('rMsg').textContent='バックアップの文字が正しくありません。最初から最後まで全部貼り付けてください。';return}
-  const st={};[...m[1]].forEach((c,i)=>{if(c!=='0')st[i]=c});S.st=st;save();renderHome();$('bkMsg').textContent='復元しました。';show('home')};
-// install button (Android Chrome)
-let promptEv=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEv=e;$('bInstall').hidden=false});
-$('bInstall').onclick=async()=>{if(!promptEv)return;promptEv.prompt();try{await promptEv.userChoice}catch(e){}promptEv=null;$('bInstall').hidden=true};
-addEventListener('appinstalled',()=>{$('bInstall').hidden=true});
+  const st={};[...m[1]].forEach((c,i)=>{if(c==='k')st[i]='k';else if(c!=='0')st[i]='u'});S.st=st;save();renderHome();$('bkMsg').textContent='復元しました。';show('home')};
+
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 load();show('loading');
-fetch('words.json').then(r=>r.json()).then(d=>{W=d;renderHome();show('home')}).catch(()=>{$('loadMsg').textContent='単語を読み込めませんでした。ページを開き直してください。'});
+fetch('words.json').then(r=>r.json()).then(d=>{W=d;renderHome();show('home')}).catch(()=>{$('loadMsg').textContent='単語を読み込めませんでした。開き直してください。'});
 }
 </script>
 </body>
